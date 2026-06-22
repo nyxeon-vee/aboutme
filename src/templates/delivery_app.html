@@ -1,1 +1,19 @@
-Blah blah delivery ap stuff
+<html>
+<head>
+    <title>Delivery app</title>
+</head>
+<body>
+    <h1>Why did I build the delivery app?</h1>
+    <p>I worked as a delivery driver for the last four years with different companies and I identified issues that could be improved in the online operations</p>
+    <p>The systems were usually pretty simple and didnt take into account traffic and different addresses taking more time at the door</p>
+    <p>I also realised that managers didn't have much say and didnt have much data to see how the drivers are doing, if they are falling behind</p>
+    <p>Systems would usually underestimate the time needed to make all deliveries which resulted with a driver running behind the schedule and customers getting deliveries late</p>
+    <h1>What I build and how?</h1>
+    <p>This app (Route Runner) was built in python module "Flask" it uses a seperate API for the geolocation using google's API</p>
+    <p>When I first built it it was made in SQLite which is a simple SQL python module but when I was making it ready for the producton, I had to migrate it to PostgreSQL</p>
+    <p>The reason I had to migrate the databases is that SQLite could only be read and written with one thread/session and if It wanted to have more gunicorn workers I realised I had to change it</p>
+    <h1>Challanges</h1>
+    <p>The most challanging thing about the app was making the front end (javascript) for the scatter graph and showing the data in general, Im more knowladgeable in the backend than the front end development</p>
+    <p>I think I could do a better job with the time zone differences, because currently the website can really only work in UK because the Time zone is hard coded, and VPS is in Switzerrland which is the reason I also had to hard code the Time zone, (Driver device being in UK and Backend running in Switzerland</p>
+</body>
+</html>
