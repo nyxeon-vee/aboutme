@@ -1,11 +1,84 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Vpn</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenVPN — Milosz Slizewski</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <h1>Why did I set up the VPN myself and not use the corprate one?</h1>
-    <p>It was my first thing I set up on the VPS that I bought, I set the VPN myself because I wanted to have control over the data between me and server, in the corporate VPNs it involves a lot of trust for the sesitive data, I also made it myself because i was curious</p>
-    <h1>What did you learn?</h1>
-    <p>I learned the basics of setting up a ubuntu system and using SSH to remotely control the machine</p>
+    <nav>
+        <span class="logo">Milosz Slizewski</span>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/delivery-app">Delivery App</a></li>
+            <li><a href="/song-game">Song Game</a></li>
+            <li><a href="/vpn" class="active">VPN</a></li>
+        </ul>
+    </nav>
+
+    <main class="page">
+        <header class="page-header">
+            <a href="/" class="back">← Back</a>
+            <h1>Self-hosted OpenVPN</h1>
+            <p class="subtitle">My first infrastructure project on a Linux VPS</p>
+        </header>
+
+        <section class="detail-section">
+            <h2>Why I didn't use a commercial VPN</h2>
+            <p>
+                When I bought a VPS, setting up a commercial VPN would have meant paying for
+                something I could run myself — and trusting a third party with my traffic. Running
+                my own instance meant I controlled the keys, the configuration, and whether
+                anything was logged. I was also curious about how it actually worked under the hood.
+            </p>
+        </section>
+
+        <section class="detail-section">
+            <h2>What I set up</h2>
+            <p>
+                I installed and configured OpenVPN on a fresh Ubuntu server. That meant setting up
+                a Certificate Authority with Easy-RSA, generating and signing server and client
+                certificates, configuring the server to route traffic through the VPN tunnel, and
+                opening the right ports through UFW.
+            </p>
+            <p>
+                SSH was the other piece — I locked the server down to key-based authentication
+                only, disabled password login, and changed the default port. This was the first
+                time I'd been responsible for securing remote access to a machine, and it made
+                getting it right feel important.
+            </p>
+            <div class="tech-list">
+                <span class="tag-chip">Ubuntu</span>
+                <span class="tag-chip">OpenVPN</span>
+                <span class="tag-chip">Easy-RSA (PKI)</span>
+                <span class="tag-chip">UFW</span>
+                <span class="tag-chip">SSH hardening</span>
+                <span class="tag-chip">systemd</span>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2>What I learned</h2>
+            <p>
+                This was the foundation for everything I've deployed since. Learning to manage a
+                Linux server from scratch — packages, services, users, firewall rules, SSH — gave
+                me the confidence to deploy RouteRunner properly: Gunicorn behind nginx, HTTPS
+                with Let's Encrypt, systemd service, the whole stack, on the same machine.
+            </p>
+            <p>
+                Understanding how PKI works — certificate authorities, signing requests,
+                revocation — also made TLS click. When I later set up HTTPS for my web apps,
+                I understood what the certificates actually were rather than just following
+                a certbot command.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <a href="https://github.com/nyxeon-vee">github.com/nyxeon-vee</a>
+        &nbsp;·&nbsp;
+        <a href="mailto:milosz.sli00@gmail.com">milosz.sli00@gmail.com</a>
+    </footer>
 </body>
 </html>

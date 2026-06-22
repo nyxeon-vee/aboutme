@@ -1,43 +1,91 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Main page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Milosz Slizewski</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <h1>About me</h1>
-    <p>Milosz Slizewski Junior Cloud / DevOps Engineer</p>
-    <p>IT-qualified professional Technik Informatyk (IT Technician — Polish Vocational Qualification, level 4) with hands-on 
-    experience administering Linux servers, deploying Python web 
-    applications, and managing network infrastructure. Currently 
-    seeking a junior cloud/DevOps or infrastructure role.</p>
-    <h1>My projects/apps all running on the same VPS configured by me</h1>
-    <div id="projects"> <!-- Three bars next to each other -->
-        <div id="delivery-app"> 
-            <p>I built and hosted a password-authenticated Python web app for 
-            driver route management</p>
-            <p>Identified inefficiencies in the system when I was working as a driver</p>
-            <a href="/delivery-app">More about my delivery app</a>
-            <a href="https://github.com/nyxeon-vee/delivery-app">Github repository</a>
-            <a href="https://app.nyxeon.online/">Link to the app</a>
-        </div>
-        <div id="song-game">
-            <p>A fun project for me and my friends inspired by "songless" game by lessgames.com</p>
-            <a href="/song-game">About my song app</a>
-            <a href="https://github.com/nyxeon-vee/songless-personal">Github repository</a>
-            <a href="https://song.nyxeon.online/">Link to the app</a>
-        </div>
-        <div id="vpn-app">
-            <p>deployed a OpenVPN instance for more secure way to access the VPS</p>
-            <a href="https://vpn.nyxeon.online/">Link to the app</a>
-        </div>
-    </div>
-    <div id="wip">
-        <h1>What Im working on now:</h1>
-        <div id="here-to-slay"><h2>
-            Here to slay
-        </h2>
-        <p>Here to slay is a board game by UnstableGames studio, my goal is to recreate it as web app in Flask, It involeves me learning websockets</p>
+    <nav>
+        <span class="logo">Milosz Slizewski</span>
+        <ul>
+            <li><a href="/" class="active">Home</a></li>
+            <li><a href="/delivery-app">Delivery App</a></li>
+            <li><a href="/song-game">Song Game</a></li>
+            <li><a href="/vpn">VPN</a></li>
+        </ul>
+    </nav>
+
+    <main class="page">
+        <section class="hero">
+            <div class="tag">Junior Cloud / DevOps Engineer</div>
+            <h1>Milosz Slizewski</h1>
+            <p>
+                Self-taught developer with a background in delivery driving. I built the tools
+                I wished existed on the job — and kept going from there. IT-qualified
+                (Technik Informatyk, level 4), comfortable with Linux servers, Flask,
+                PostgreSQL, and running things in production on my own VPS.
+            </p>
+            <div class="cta">
+                <a class="btn filled" href="https://github.com/nyxeon-vee">GitHub</a>
+                <a class="btn" href="mailto:milosz.sli00@gmail.com">milosz.sli00@gmail.com</a>
+            </div>
+        </section>
+
+        <div class="section-label">Projects — all deployed on my VPS</div>
+        <div class="cards">
+            <div class="card">
+                <h3>RouteRunner</h3>
+                <p>
+                    Delivery route management for supermarket drivers and managers.
+                    Built after years on the road seeing what the existing tools got wrong.
+                </p>
+                <div class="card-links">
+                    <a href="/delivery-app">Details</a>
+                    <a href="https://github.com/nyxeon-vee/delivery-app">GitHub</a>
+                    <a href="https://app.nyxeon.online/">Live app</a>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Heardle</h3>
+                <p>
+                    A Songless-style music guessing game for any Spotify playlist.
+                    Built so me and my friends could play with our own music.
+                </p>
+                <div class="card-links">
+                    <a href="/song-game">Details</a>
+                    <a href="https://github.com/nyxeon-vee/songless-personal">GitHub</a>
+                    <a href="https://song.nyxeon.online/">Live app</a>
+                </div>
+            </div>
+            <div class="card">
+                <h3>OpenVPN</h3>
+                <p>
+                    Self-hosted VPN on my VPS — my first infrastructure project.
+                    Preferred to own my keys and traffic rather than trust a commercial provider.
+                </p>
+                <div class="card-links">
+                    <a href="/vpn">Details</a>
+                </div>
+            </div>
         </div>
 
-    </div>
+        <div class="section-label">Currently building</div>
+        <div class="wip-card">
+            <h3>Here to Slay</h3>
+            <p>
+                A web-based recreation of the <em>Here to Slay</em> board game by Unstable Games,
+                built in Flask with WebSockets for real-time multiplayer. Currently learning
+                Flask-SocketIO to handle the game state between players.
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <a href="https://github.com/nyxeon-vee">github.com/nyxeon-vee</a>
+        &nbsp;·&nbsp;
+        <a href="mailto:milosz.sli00@gmail.com">milosz.sli00@gmail.com</a>
+    </footer>
 </body>
 </html>

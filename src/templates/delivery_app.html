@@ -1,19 +1,118 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Delivery app</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RouteRunner — Milosz Slizewski</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <h1>Why did I build the delivery app?</h1>
-    <p>I worked as a delivery driver for the last four years with different companies and I identified issues that could be improved in the online operations</p>
-    <p>The systems were usually pretty simple and didnt take into account traffic and different addresses taking more time at the door</p>
-    <p>I also realised that managers didn't have much say and didnt have much data to see how the drivers are doing, if they are falling behind</p>
-    <p>Systems would usually underestimate the time needed to make all deliveries which resulted with a driver running behind the schedule and customers getting deliveries late</p>
-    <h1>What I build and how?</h1>
-    <p>This app (Route Runner) was built in python module "Flask" it uses a seperate API for the geolocation using google's API</p>
-    <p>When I first built it it was made in SQLite which is a simple SQL python module but when I was making it ready for the producton, I had to migrate it to PostgreSQL</p>
-    <p>The reason I had to migrate the databases is that SQLite could only be read and written with one thread/session and if It wanted to have more gunicorn workers I realised I had to change it</p>
-    <h1>Challanges</h1>
-    <p>The most challanging thing about the app was making the front end (javascript) for the scatter graph and showing the data in general, Im more knowladgeable in the backend than the front end development</p>
-    <p>I think I could do a better job with the time zone differences, because currently the website can really only work in UK because the Time zone is hard coded, and VPS is in Switzerrland which is the reason I also had to hard code the Time zone, (Driver device being in UK and Backend running in Switzerland</p>
+    <nav>
+        <span class="logo">Milosz Slizewski</span>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/delivery-app" class="active">Delivery App</a></li>
+            <li><a href="/song-game">Song Game</a></li>
+            <li><a href="/vpn">VPN</a></li>
+        </ul>
+    </nav>
+
+    <main class="page">
+        <header class="page-header">
+            <a href="/" class="back">← Back</a>
+            <h1>RouteRunner</h1>
+            <p class="subtitle">Delivery route management for supermarket drivers and managers</p>
+            <div class="page-links">
+                <a href="https://github.com/nyxeon-vee/delivery-app">GitHub</a>
+                <a href="https://app.nyxeon.online/">Live app</a>
+            </div>
+        </header>
+
+        <section class="detail-section">
+            <h2>Why I built it</h2>
+            <p>
+                I worked as a delivery driver for four years across different companies and kept
+                running into the same problems: routes were planned without accounting for traffic
+                or how long certain addresses actually took, managers had no visibility into whether
+                drivers were falling behind, and systems would consistently underestimate delivery
+                times — leaving customers waiting and drivers stressed.
+            </p>
+            <p>
+                I wanted to build something that actually solved those problems, designed by
+                someone who had experienced them firsthand.
+            </p>
+        </section>
+
+        <section class="detail-section">
+            <h2>What I built</h2>
+            <p>
+                RouteRunner has two sides: a manager interface for planning routes and a
+                mobile-friendly driver app accessed by scanning a QR code.
+            </p>
+            <p>
+                Managers can create delivery slots, add orders (addresses are geocoded automatically
+                via Google Maps), and optimise routes using a nearest-neighbour TSP algorithm
+                powered by the Google Distance Matrix API. Stops that won't fit within a time window
+                are flagged and moved automatically. Routes are locked and printed as A4 loading
+                sheets with a QR code in last-in-first-out order so the van is loaded correctly.
+            </p>
+            <p>
+                Drivers scan the QR code on their phone, get a map with a parking pin and door pin
+                per stop, navigate, photograph proof of delivery, and mark stops done. The app
+                refines parking and door coordinates from real driver GPS over time, so the map
+                becomes more accurate with each delivery.
+            </p>
+            <div class="tech-list">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">Flask</span>
+                <span class="tag-chip">SQLAlchemy</span>
+                <span class="tag-chip">PostgreSQL</span>
+                <span class="tag-chip">Google Maps API</span>
+                <span class="tag-chip">Leaflet.js</span>
+                <span class="tag-chip">Gunicorn</span>
+                <span class="tag-chip">nginx</span>
+                <span class="tag-chip">Let's Encrypt</span>
+                <span class="tag-chip">systemd</span>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2>Production deployment</h2>
+            <p>
+                The app runs on my own VPS behind nginx, served by Gunicorn with four workers,
+                managed as a systemd service so it starts on boot and restarts automatically on
+                failure. HTTPS is handled by Let's Encrypt — required because mobile browsers
+                block GPS access on plain HTTP.
+            </p>
+            <p>
+                The database started as SQLite during development. When I moved to production I hit
+                a problem: SQLite only allows one writer at a time, so multiple Gunicorn workers
+                would collide on concurrent requests. I migrated the schema and data to PostgreSQL
+                to fix this.
+            </p>
+        </section>
+
+        <section class="detail-section">
+            <h2>Challenges</h2>
+            <p>
+                The scatter graph — showing predicted vs actual arrival times updating live as
+                drivers complete stops — was the hardest frontend piece. I had to learn enough
+                JavaScript to build it from scratch without a charting library.
+            </p>
+            <p>
+                Time zones were a persistent problem. The VPS is in Switzerland (CET/CEST) and
+                the drivers are in the UK (GMT/BST). I store everything in UTC and hardcode
+                Europe/London as the display timezone, which works but means the app only runs
+                correctly in the UK. That's the clearest thing I'd redesign now — proper
+                per-store timezone configuration rather than a hardcoded constant.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <a href="https://github.com/nyxeon-vee">github.com/nyxeon-vee</a>
+        &nbsp;·&nbsp;
+        <a href="mailto:milosz.sli00@gmail.com">milosz.sli00@gmail.com</a>
+    </footer>
 </body>
 </html>
