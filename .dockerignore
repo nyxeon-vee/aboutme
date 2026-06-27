@@ -1,0 +1,17 @@
+# The virtual environment is never needed — the container installs its own
+venv/
+
+# Git history has no place in a production image
+.git/
+.gitignore
+
+# Python bytecode cache — gets regenerated automatically
+__pycache__/
+*.pyc
+*.pyo
+
+# Markdown docs
+*.md
+
+# Any local environment config you might add later
+.env
