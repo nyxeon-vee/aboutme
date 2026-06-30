@@ -18,7 +18,6 @@ COPY src/ ./src/
 
 # Tell Flask where the app module lives
 ENV FLASK_APP=src/app.py
-
 # Flask checks this to disable the reloader and debugger in production
 ENV FLASK_ENV=production
 

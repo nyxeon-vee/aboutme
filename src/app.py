@@ -1,5 +1,6 @@
-from flask import Flask, render_template
-
+import threading
+from flask import Flask, render_template, request
+from src.bot import send_contact
 app = Flask(__name__)
 
 
@@ -21,6 +22,15 @@ def song_game():
 @app.route("/vpn")
 def vpn():
     return render_template("vpn.html")
+
+
+@app.route("/contact", methods=["GET", "POST"])
+def contact():
+    if request.method == "POST":
+        thread = threading.Thread(target=send_contact, args=(request.form,), daemon=True)
+        thread.start()
+        return render_template("contact.html", sent=True)
+    return render_template("contact.html", sent=False)
 
 
 if __name__ == "__main__":
