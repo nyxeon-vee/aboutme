@@ -3,6 +3,6 @@ services:
     image: ghcr.io/nyxeon-vee/aboutme:latest
     build: .
     ports:
-      - "127.0.0.1:5000:5000"
+      - "127.0.0.1:1337:5000"
     env_file: .env
     restart: unless-stopped
