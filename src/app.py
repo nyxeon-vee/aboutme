@@ -18,10 +18,13 @@ def delivery_app():
 def song_game():
     return render_template("song_game.html")
 
+@app.route("/test")
+def test():
+    return render_template("test.html")
 
-@app.route("/vpn")
-def vpn():
-    return render_template("vpn.html")
+@app.route("/this-site")
+def this_site():
+    return render_template("this_site.html")
 
 
 @app.route("/contact", methods=["GET", "POST"])

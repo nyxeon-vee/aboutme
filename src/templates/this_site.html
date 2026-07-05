@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>aboutme — Milosz Slizewski</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <canvas id="starfield"></canvas>
+    <nav>
+        <span class="logo">Milosz Slizewski</span>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/delivery-app">Delivery App</a></li>
+            <li><a href="/song-game">Song Game</a></li>
+            <li><a href="/this-site" class="active">This Site</a></li>
+            <li><a href="/contact" >Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="page">
+        <header class="page-header">
+            <a href="/" class="back">← Back</a>
+            <h1>aboutme</h1>
+            <p class="subtitle">This website — containerized with Docker and shipped through a GitHub Actions CI/CD pipeline</p>
+            <div class="page-links">
+                <a href="https://github.com/nyxeon-vee/aboutme">GitHub</a>
+            </div>
+        </header>
+
+        <section class="detail-section">
+            <h2>Why I built the pipeline</h2>
+            <p>
+                I'm applying for junior cloud/DevOps roles, and the actual job is less about any
+                single app and more about how code gets from a commit to a running server safely.
+                Rather than just reading about Docker and CI/CD, I used this site itself as the
+                sandbox — low stakes, but a real pipeline with real consequences if I got it wrong.
+            </p>
+        </section>
+
+        <section class="detail-section">
+            <h2>What I built</h2>
+            <p>
+                The app is packaged with a Dockerfile based on <code>python:3.13-slim</code>,
+                running under Gunicorn with two workers. <code>requirements.txt</code> is copied
+                and installed before the rest of the source code, so Docker's layer cache skips
+                the dependency install entirely when only application code changes.
+            </p>
+            <p>
+                Deployment is a single-service <code>docker-compose.yml</code> that pulls the
+                built image, binds it to a fixed address on the VPS, loads secrets from an env
+                file, and restarts automatically if the container ever crashes.
+            </p>
+            <p>
+                On top of that sits a three-stage GitHub Actions pipeline that runs on every push
+                and pull request:
+            </p>
+            <div class="tech-list">
+                <span class="tag-chip">1. lint + test</span>
+                <span class="tag-chip">2. build & push image</span>
+                <span class="tag-chip">3. deploy</span>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2>The pipeline, stage by stage</h2>
+            <p>
+                <strong>Lint and test</strong> — every push and PR runs <code>ruff</code> for
+                linting and <code>pytest</code> for the test suite. Nothing moves forward until
+                this passes.
+            </p>
+            <p>
+                <strong>Build and push</strong> — the image is built with Docker Buildx and pushed
+                to GitHub Container Registry, tagged both <code>:latest</code> and with the commit
+                SHA. Pull requests only verify that the Dockerfile still builds — the push to
+                GHCR only happens on a real push to <code>master</code>, so a PR can never publish
+                an image.
+            </p>
+            <p>
+                <strong>Deploy</strong> — on a successful push to <code>master</code>, GitHub
+                Actions SSHes into the VPS to trigger the deploy.
+            </p>
+        </section>
+
+        <section class="detail-section">
+            <h2>What I learned</h2>
+            <p>
+                The most useful lesson wasn't Docker syntax, it was thinking about blast radius.
+                The deploy step sends a command over SSH, but the server doesn't actually run
+                whatever text is sent — the deploy key's entry in <code>authorized_keys</code>
+                has a forced <code>command=</code> restriction, so that key can only ever run one
+                fixed deploy script, no matter what the workflow sends. If the key ever leaked,
+                it still couldn't be used to run arbitrary commands on the server.
+            </p>
+            <p>
+                I also learned to separate "verify" from "publish": every PR proves the code
+                lints, passes tests, and still builds into a working image, but only a merge to
+                <code>master</code> is trusted enough to actually push that image and deploy it.
+            </p>
+        </section>
+
+        <section class="detail-section">
+            <h2>Stack</h2>
+            <div class="tech-list">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">Flask</span>
+                <span class="tag-chip">Docker</span>
+                <span class="tag-chip">Docker Compose</span>
+                <span class="tag-chip">GitHub Actions</span>
+                <span class="tag-chip">GHCR</span>
+                <span class="tag-chip">ruff</span>
+                <span class="tag-chip">pytest</span>
+                <span class="tag-chip">Gunicorn</span>
+                <span class="tag-chip">SSH</span>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="https://github.com/nyxeon-vee">github.com/nyxeon-vee</a>
+        &nbsp;·&nbsp;
+        <a href="/contact">Contact</a>
+    </footer>
+    <script src="{{ url_for('static', filename='js/starfield.js') }}"></script>
+</body>
+</html>
