@@ -93,7 +93,7 @@ nav ul a.active {
 
 /* ── PAGE WRAPPER ── */
 .page {
-    max-width: 1500px;
+    max-width: 1800px;
     margin: 0 auto;
     padding: 0 3rem 4rem;
     background-color: rgba(0, 0, 0, 0.221);
@@ -140,14 +140,46 @@ nav ul a.active {
     background-clip: text;
 }
 
-.hero h1 .cursor {
+.hero h1 .typed-name,
+.hero p,
+.cards .card p,
+.cards .card .ascii-art {
+    visibility: hidden;
+}
+
+.type-cursor {
     display: inline-block;
     width: 0.5em;
-    height: 0.95em;
-    margin-left: 0.1em;
+    height: 0.9em;
+    margin-left: 0.05em;
     background: var(--accent);
     vertical-align: -0.1em;
     animation: cursorBlink 1s step-end infinite;
+}
+
+.run-btn {
+    background: none;
+    border: 0px solid var(--accent-border);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.65em;
+    line-height: 1;
+    padding: 0.25em 0.6em;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 0.7em;
+    vertical-align: middle;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.run-btn:hover {
+    box-shadow: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: var(--accent-hi);
+}
+.run-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+    background: none;
 }
 
 @keyframes cursorBlink {
@@ -156,12 +188,18 @@ nav ul a.active {
 }
 
 .hero p {
+    background-color: #00000036;
+    padding: 25px;
+    border: solid;
+    border-color: #667786a7;
+    border-radius: 20px;
     font-size: 1rem;
     color: var(--muted);
     max-width: 80%;
     line-height: 1.85;
     margin-bottom: 2rem;
     font-weight: 400;
+    white-space: pre-line;
 }
 
 .hero .cta {
@@ -262,8 +300,15 @@ nav ul a.active {
     gap: 1.5rem;
     margin-bottom: 3.5rem;
 }
-
-.card {
+.cards h1{
+    font-weight: 700;
+    font-size: 3rem;
+    background: linear-gradient(125deg, #e0f2fe 20%, #7758b3 55%, #bc4893 85%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+/* .card {
     background: var(--code-bg);
     border: 1px solid rgba(56, 189, 248, 0.14);
     border-left: 3px solid var(--accent);
@@ -276,6 +321,55 @@ nav ul a.active {
     border-color: rgba(56, 189, 248, 0.34);
     border-left: 6px solid var(--accent);
     box-shadow: 0 6px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(56, 189, 248, 0.08);
+} */
+
+.card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.card-body {
+    display: flex;
+    align-items: stretch;
+    gap: 2.5rem;
+}
+
+.card-body p {
+    flex: 1 1 50%;
+    min-width: 0;
+}
+
+.ascii-art {
+    font-size: 0.7rem;
+    background-color: #00000036;;
+    padding: 60px;
+    border: solid;
+    border-color: #667786a7;
+    border-radius: 16px;
+    line-height: 1.2;
+    margin: 0;
+    flex: 1 1 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    white-space: pre;
+    overflow: hidden;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+
+.ascii-art pre{
+    padding-left: 20px;
+    filter: drop-shadow(0 20px 60px rgba(87, 107, 188, 0.433));
+}
+
+@media (max-width: 700px) {
+    .card-body {
+        flex-direction: column;
+        align-items: stretch;
+    }
 }
 
 .card h3 {
@@ -285,6 +379,11 @@ nav ul a.active {
     color: var(--text);
 }
 .card p {
+    background-color: #00000036;
+    padding: 25px;
+    border: solid;
+    border-color: #667786a7;
+    border-radius: 20px;
     font-size: 1rem;
     color: var(--muted);
     line-height: 1.75;
@@ -530,20 +629,3 @@ footer {
 footer a { color: var(--muted); }
 footer a:hover { color: var(--accent-hi); }
 
-/* ── LOGO LETTER ANIMATION ── */
-@keyframes letterDrop {
-    from {
-        opacity: 0;
-        transform: translateY(-16px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-.logo-letter {
-    display: inline-block;
-    opacity: 0;
-    animation: letterDrop 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-    animation-delay: calc(var(--i) * 0.085s);
-}

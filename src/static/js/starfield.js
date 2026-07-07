@@ -57,24 +57,65 @@
   window.addEventListener('resize', () => { resize(); seed(); });
   requestAnimationFrame(draw);
 
-  /* ── LOGO LETTER DROP ANIMATION ── */
-  document.querySelectorAll('.hero h1 .typed-name').forEach(logo => {
-    const text = logo.textContent;
-    logo.textContent = '';
-    logo.setAttribute('aria-label', text);
-    [...text].forEach((char, i) => {
-      if (char === ' ') {
-        const space = document.createElement('span');
-        space.setAttribute('aria-hidden', 'true');
-        space.style.cssText = 'display:inline-block;width:0.35em';
-        logo.appendChild(space);
+  /* ── TYPEWRITER EFFECT ── */
+  function typeWriter(el, charDelay, keepCursor, onDone) {
+    const text = el.textContent;
+    el.textContent = '';
+    el.setAttribute('aria-label', text);
+    el.style.visibility = 'visible';
+
+    const visible = document.createElement('span');
+    visible.setAttribute('aria-hidden', 'true');
+    const textNode = document.createTextNode('');
+    visible.appendChild(textNode);
+
+    const cursor = document.createElement('span');
+    cursor.className = 'type-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+
+    el.appendChild(visible);
+    el.appendChild(cursor);
+
+    let i = 0;
+    (function step() {
+      if (i < text.length) {
+        i++;
+        textNode.data = text.slice(0, i);
+        setTimeout(step, charDelay);
       } else {
-        const span = document.createElement('span');
-        span.className = 'logo-letter';
-        span.setAttribute('aria-hidden', 'true');
-        span.style.setProperty('--i', i);
-        span.textContent = char;
-        logo.appendChild(span);
+        if (!keepCursor) cursor.remove();
+        if (onDone) onDone();
+      }
+    })();
+  }
+
+  const heroName = document.querySelector('.hero h1 .typed-name');
+  const heroBio = document.querySelector('.hero p');
+
+  const typeHeroBio = () => { if (heroBio) typeWriter(heroBio, 14, false); };
+  if (heroName) {
+    typeWriter(heroName, 85, true, typeHeroBio);
+  } else {
+    typeHeroBio();
+  }
+
+  document.querySelectorAll('.cards .card').forEach(card => {
+    const btn = card.querySelector('.run-btn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      btn.disabled = true;
+      const p = card.querySelector('.card-text p');
+      const artBox = card.querySelector('.ascii-art');
+      const art = artBox ? artBox.querySelector('pre') : null;
+      const typeArt = () => {
+        if (!art) return;
+        artBox.style.visibility = 'visible';
+        typeWriter(art, 5, false);
+      };
+      if (p) {
+        typeWriter(p, 12, false, typeArt);
+      } else {
+        typeArt();
       }
     });
   });

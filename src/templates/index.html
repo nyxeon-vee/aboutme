@@ -22,12 +22,8 @@
     <main class="page">
         <section class="hero">
             <div class="tag">Junior Cloud / DevOps Engineer</div>
-            <h1><span class="prompt-sep">$</span> <span class="typed-name">Milosz Slizewski</span><span class="cursor" aria-hidden="true"></span></h1>
-            <p>
-                Self-taught developer with a background in delivery driving. I built the tools
-                I wished existed on the job and kept going from there. IT-qualified
-                (Technik Informatyk, level 4), comfortable with Linux servers, Flask,
-                PostgreSQL, and running things in production on my own VPS.
+            <h1><span class="prompt-sep">$</span> <span class="typed-name">Milosz Slizewski</span></h1>
+            <p>Self-taught developer with a background in delivery driving. I built the tools I wished existed on the job and kept going from there. Comfortable with Linux servers, Flask, Docker, PostgreSQL, and running things in production on my own VPS.
             </p>
             <div class="cta">
                 <a class="btn filled" href="https://github.com/nyxeon-vee">GitHub</a>
@@ -35,41 +31,84 @@
             </div>
         </section>
 
-        <div class="section-label">Projects — all deployed on my VPS</div>
+        
         <div class="cards">
+            <h1>$ cd myProjects</h1>
             <div class="card">
-                <h3>RouteRunner</h3>
-                <p>
-                    Delivery route management for supermarket drivers and managers.
-                    Built after years on the road seeing what the existing tools got wrong.
-                </p>
-                <div class="card-links">
-                    <a href="/delivery-app">Details</a>
-                    <a href="https://github.com/nyxeon-vee/delivery-app">GitHub</a>
-                    <a href="https://app.nyxeon.online/">Live app</a>
+                <div class="card-text">
+                    <h3>$ cat routerunner.txt <button class="run-btn" type="button" aria-label="Execute">Execute</button></h3>
+                    <div class="card-body">
+                        <p>
+Delivery route management for supermarket drivers and managers.
+                            Built after years on the road seeing what the existing tools got wrong.
+                        </p>
+                        <div class="ascii-art"><pre>
+      __________
+     /\         \
+    /  \         \
+   /    \         \
+  /      \_________\
+  \      /         /
+   \    /         /
+    \  /         /
+     \/_________/
+
+</pre></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="/delivery-app">Details</a>
+                        <a href="https://github.com/nyxeon-vee/delivery-app">GitHub</a>
+                        <a href="https://app.nyxeon.online/">Live app</a>
+                    </div>
                 </div>
             </div>
             <div class="card">
-                <h3>Heardle</h3>
-                <p>
-                    A Songless-style music guessing game for any Spotify playlist.
-                    Built so me and my friends could play with our own music.
-                </p>
-                <div class="card-links">
-                    <a href="/song-game">Details</a>
-                    <a href="https://github.com/nyxeon-vee/songless-personal">GitHub</a>
-                    <a href="https://song.nyxeon.online/">Live app</a>
+                <div class="card-text">
+                    <h3>$ cat song-game.txt <button class="run-btn" type="button" aria-label="Execute">Execute</button></h3>
+                    <div class="card-body">
+                        <p>
+A Songless-style music guessing game for any Spotify playlist.
+                            Built so me and my friends could play with our own music.
+                        </p>
+                        <div class="ascii-art"><pre>
+   /\\\\\\\\\\\\\\\\\\\\
+   \/\\\////////////\\\\\
+    \/\\\             \/\\\
+     \/\\\             \/\\\
+ /\\\\\\\\\             \/\\\\\\\\\
+ /\\\////\\\             \/\\\////\\\
+ \/\\\  \/\\\             \/\\\  \/\\\
+  \//\\\\\\\/\\            \/\\\\\\\\\
+   \///////\//              \/////////
+</pre></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="/song-game">Details</a>
+                        <a href="https://github.com/nyxeon-vee/songless-personal">GitHub</a>
+                        <a href="https://song.nyxeon.online/">Live app</a>
+                    </div>
                 </div>
             </div>
             <div class="card">
-                <h3>aboutme</h3>
-                <p>
-                    This website. Containerized with Docker and shipped through a three-stage
-                    GitHub Actions pipeline — lint and test, build and push, then deploy.
-                </p>
-                <div class="card-links">
-                    <a href="/this-site">Details</a>
-                    <a href="https://github.com/nyxeon-vee/aboutme">GitHub</a>
+                <div class="card-text">
+                    <h3>$ cat self.txt <button class="run-btn" type="button" aria-label="Execute">Execute</button></h3>
+                    <div class="card-body">
+                        <p>This website. Containerized with Docker and shipped through a three-stage
+                            GitHub Actions pipeline — lint and test, build and push, then deploy.
+                        </p>
+                        <div class="ascii-art"><pre style="padding-left: 5px;">
+         __                __                
+  ____ _/ /_  ____  __  __/ /_____ ___  ___
+ / __ `/ __ \/ __ \/ / / / __/ __ `__ \/ _ \
+/ /_/ / /_/ / /_/ / /_/ / /_/ / / / / /  __/
+\__,_/_.___/\____/\__,_/\__/_/ /_/ /_/\___/
+
+</pre></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="/this-site">Details</a>
+                        <a href="https://github.com/nyxeon-vee/aboutme">GitHub</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -78,7 +117,7 @@
         <div class="wip-card">
             <h3>Here to Slay</h3>
             <p>
-                A web-based recreation of the <em>Here to Slay</em> board game by Unstable Games,
+                $ cat here-to-slay.txt<br> A web-based recreation of the <em>Here to Slay</em> board game by Unstable Games,
                 built in Flask with WebSockets for real-time multiplayer. Currently learning
                 Flask-SocketIO to handle the game state between players.
             </p>
