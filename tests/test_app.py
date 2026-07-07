@@ -11,7 +11,7 @@ def client():
         yield client
 
 
-@pytest.mark.parametrize("path", ["/", "/delivery-app", "/song-game", "/vpn", "/contact"])
+@pytest.mark.parametrize("path", ["/", "/delivery-app", "/song-game", "/this-site", "/contact"])
 def test_get_routes_return_200(client, path):
     response = client.get(path)
     assert response.status_code == 200
