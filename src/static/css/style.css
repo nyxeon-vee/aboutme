@@ -18,7 +18,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { font-size: 28px; }
+html { font-size: 24px; }
 
 /* ── CANVAS STARFIELD ── */
 #starfield {
@@ -93,7 +93,7 @@ nav ul a.active {
 
 /* ── PAGE WRAPPER ── */
 .page {
-    max-width: 1800px;
+    max-width: 1000px;
     margin: 0 auto;
     padding: 0 3rem 4rem;
     background-color: rgba(0, 0, 0, 0.221);
@@ -302,7 +302,7 @@ nav ul a.active {
 }
 .cards h1{
     font-weight: 700;
-    font-size: 3rem;
+    font-size: 2.4rem;
     background: linear-gradient(125deg, #e0f2fe 20%, #7758b3 55%, #bc4893 85%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
