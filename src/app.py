@@ -27,6 +27,16 @@ def this_site():
     return render_template("this_site.html")
 
 
+@app.route("/imageboard")
+def imageboard():
+    return render_template("imageboard.html")
+
+
+@app.route("/here-to-slay")
+def here_to_slay():
+    return render_template("here_to_slay.html")
+
+
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
     if request.method == "POST":

@@ -14,6 +14,8 @@
             <li><a href="/">Home</a></li>
             <li><a href="/delivery-app">Delivery App</a></li>
             <li><a href="/song-game" class="active">Song Game</a></li>
+            <li><a href="/imageboard">Imageboard</a></li>
+            <li><a href="/here-to-slay">Here to Slay</a></li>
             <li><a href="/this-site">This Site</a></li>
             <li><a href="/contact">Contact</a></li>
         </ul>
@@ -35,7 +37,7 @@
             <p>
                 Me and my friends really enjoy Songless but it only works with its own curated
                 library. I wanted a version where we could paste any Spotify playlist and play
-                with whatever we were listening to at the time — no setup, just paste a link
+                with whatever we were listening to at the time with no setup, just paste a link
                 and start guessing.
             </p>
         </section>
@@ -44,7 +46,7 @@
             <h2>How it works</h2>
             <p>
                 The user pastes any public Spotify playlist URL. The backend fetches all tracks
-                using the Spotify Web API with Client Credentials flow — no user login required,
+                using the Spotify Web API with Client Credentials flow, no user login required,
                 any public playlist just works. A random track is selected, and the backend uses
                 yt-dlp to search YouTube and download the first 16 seconds as an MP3.
             </p>
@@ -78,8 +80,8 @@
             <h2>What I learned</h2>
             <p>
                 This was my first time integrating a third-party API that needed credentials.
-                The Spotify Client Credentials flow — where the app authenticates as itself
-                rather than on behalf of a user — kept it simple and meant anyone could use
+                The Spotify Client Credentials flow where the app authenticates as itself
+                rather than on behalf of a user. I kept it simple and meant anyone could use
                 any public playlist without logging in to anything.
             </p>
             <p>
@@ -100,7 +102,7 @@
     <footer>
         <a href="https://github.com/nyxeon-vee">github.com/nyxeon-vee</a>
         &nbsp;·&nbsp;
-        <a href="mailto:milosz.f@gmail.com">milosz.sli00@gmail.com</a>
+        <a href="/contact">Contact</a>
     </footer>
     <script src="{{ url_for('static', filename='js/starfield.js') }}"></script>
 </body>

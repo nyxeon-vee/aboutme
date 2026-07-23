@@ -14,6 +14,8 @@
             <li><a href="/" class="active">Home</a></li>
             <li><a href="/delivery-app">Delivery App</a></li>
             <li><a href="/song-game">Song Game</a></li>
+            <li><a href="/imageboard">Imageboard</a></li>
+            <li><a href="/here-to-slay">Here to Slay</a></li>
             <li><a href="/this-site">This Site</a></li>
             <li><a href="/contact">Contact</a></li>
         </ul>
@@ -23,7 +25,7 @@
         <section class="hero">
             <div class="tag">Junior Cloud / DevOps Engineer</div>
             <h1><span class="prompt-sep">$</span> <span class="typed-name">Milosz Slizewski</span></h1>
-            <p>Self-taught developer with a background in delivery driving. I built the tools I wished existed on the job and kept going from there. Comfortable with Linux servers, Flask, Docker, PostgreSQL, and running things in production on my own VPS.
+            <p>Self-taught developer with a background in delivery driving. I built the tools I wished existed on the job and kept going from there. Comfortable with Linux servers, Flask, Docker, PostgreSQL, and running things in production on my own VPS. Familiar with AWS, Terraform, and Kubernetes, and built a small microservices app using LocalStack to learn cloud-native patterns hands-on.
             </p>
             <div class="cta">
                 <a class="btn filled" href="https://github.com/nyxeon-vee">GitHub</a>
@@ -43,16 +45,15 @@ Delivery route management for supermarket drivers and managers.
                             Built after years on the road seeing what the existing tools got wrong.
                         </p>
                         <div class="ascii-art"><pre>
-      __________
-     /\         \
-    /  \         \
-   /    \         \
-  /      \_________\
-  \      /         /
-   \    /         /
-    \  /         /
-     \/_________/
-
+   o_______________}o{
+   |              |   \
+   |    911       |____\_____
+   | _____        |    |_o__ |
+   [/ ___ \       |   / ___ \|
+  []_/.-.\_\______|__/_/.-.\_[]
+     |(O)|             |(O)|
+      '-'   ScS         '-'
+---   ---   ---   ---   ---   ---
 </pre></div>
                     </div>
                     <div class="card-links">
@@ -111,16 +112,74 @@ A Songless-style music guessing game for any Spotify playlist.
                     </div>
                 </div>
             </div>
-        </div>
+            <div class="card">
+                <div class="card-text">
+                    <h3>$ cat imageboard.txt <button class="run-btn" type="button" aria-label="Execute">Execute</button></h3>
+                    <div class="card-body">
+                        <p>
+                            A four-service microservices platform: stateless API backend, frontend,
+                            an SQS-driven SQL worker, and a platform repo managing all shared
+                            infrastructure. Deployed on Kubernetes with Terraform —
+                            LocalStack for local dev, AWS for production.
+                        </p>
+                        <div class="ascii-art"><pre>
+   .________________-----_________
+  /  _             /   /         /|
+ /  ._.`          /   /    .   ./ |
+/________________/___/____|0000\  |
+|   /|\         |UUUU|    |0000|  |
+|  . | ,         `''`          | p|
+|  | | |         .---.   o     |  |
+|  | | |       .` .o, `.       |  |
+|  | | |       -  OOO  -       |  |
+|  | | |       '  'o`  '       | /|
+|  | | |       /'....-'\       |/A
+|--' | '------|---------|------|A/
+ ___\|/_______|_________|______ /
 
-        <div class="section-label">Currently building</div>
-        <div class="wip-card">
-            <h3>Here to Slay</h3>
-            <p>
-                $ cat here-to-slay.txt<br> A web-based recreation of the <em>Here to Slay</em> board game by Unstable Games,
-                built in Flask with WebSockets for real-time multiplayer. Currently learning
-                Flask-SocketIO to handle the game state between players.
-            </p>
+</pre></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="/imageboard">Details</a>
+                        <a href="https://github.com/nyxeon-vee/imageboard-platform">Platform</a>
+                        <a href="https://github.com/nyxeon-vee/imageboard-backend">Backend</a>
+                        <a href="https://github.com/nyxeon-vee/imageboard-frontend">Frontend</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-text">
+                    <h3>$ cat here-to-slay.txt <button class="run-btn" type="button" aria-label="Execute">Execute</button></h3>
+                    <div class="card-body">
+                        <p>
+                            A Flask web recreation of the Here to Slay board game by Unstable Games.
+                            Real-time multiplayer via WebSockets, with a lobby system, game rooms,
+                            and a full card game engine covering phases, turns, and player state.
+                        </p>
+                        <div class="ascii-art"><pre>
+     /\
+    // \
+    || |
+    || |
+    || |
+    || |
+    || |
+    || |
+ __ || | __
+/___||_|___\
+     ww
+     MM
+    _MM_
+   (&<>&)
+    ~~~~
+</pre></div>
+                    </div>
+                    <div class="card-links">
+                        <a href="/here-to-slay">Details</a>
+                        <a href="https://github.com/nyxeon-vee/here-to-slay-flask">GitHub</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </main>
 

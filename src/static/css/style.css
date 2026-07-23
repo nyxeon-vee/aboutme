@@ -93,7 +93,7 @@ nav ul a.active {
 
 /* ── PAGE WRAPPER ── */
 .page {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 0 auto;
     padding: 0 3rem 4rem;
     background-color: rgba(0, 0, 0, 0.221);
@@ -208,66 +208,31 @@ nav ul a.active {
     flex-wrap: wrap;
 }
 
-/* ── BUTTONS (Aero glossy) ── */
+/* ── BUTTONS ── */
 .btn {
     padding: 0.5rem 1.4rem;
-    border: 1px solid var(--accent-border);
     border-radius: 20px;
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     font-weight: 600;
     font-family: var(--font-body);
-    color: var(--accent-hi);
-    background: linear-gradient(180deg,
-        rgba(255, 255, 255, 0.12) 0%,
-        rgba(56, 189, 248, 0.10) 49%,
-        rgba(56, 189, 248, 0.06) 50%,
-        rgba(56, 189, 248, 0.09) 100%
-    );
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 0 14px rgba(56, 189, 248, 0.10);
-    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.06);
+    transition: background 0.2s, color 0.2s;
     display: inline-block;
 }
 .btn:hover {
-    border-color: rgba(56, 189, 248, 0.5);
-    color: #fff;
-    background: linear-gradient(180deg,
-        rgba(255, 255, 255, 0.18) 0%,
-        rgba(56, 189, 248, 0.16) 49%,
-        rgba(56, 189, 248, 0.10) 50%,
-        rgba(56, 189, 248, 0.14) 100%
-    );
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.32),
-        0 0 22px rgba(56, 189, 248, 0.28);
+    background: rgba(255, 255, 255, 0.11);
+    color: var(--text);
     text-decoration: none;
 }
 .btn.filled {
-    background: linear-gradient(180deg,
-        rgba(255, 255, 255, 0.28) 0%,
-        rgba(56, 189, 248, 0.92) 48%,
-        rgba(14, 165, 233, 0.85) 50%,
-        rgba(14, 165, 233, 0.9) 100%
-    );
-    border-color: rgba(56, 189, 248, 0.55);
+    background: var(--accent);
     color: #03111e;
-    font-weight: 800;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.5),
-        0 0 24px rgba(56, 189, 248, 0.45);
+    font-weight: 700;
 }
 .btn.filled:hover {
-    background: linear-gradient(180deg,
-        rgba(255, 255, 255, 0.35) 0%,
-        rgba(125, 211, 252, 0.95) 48%,
-        rgba(56, 189, 248, 0.9) 50%,
-        rgba(56, 189, 248, 0.95) 100%
-    );
+    background: var(--accent-hi);
     color: #03111e;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.6),
-        0 0 32px rgba(56, 189, 248, 0.6);
 }
 
 /* ── SECTION LABEL ── */
@@ -489,26 +454,27 @@ nav ul a.active {
 }
 
 .detail-section {
-    margin-bottom: 2.4rem;
-    background: var(--code-bg);
-    border: 1px solid rgba(56, 189, 248, 0.14);
-    border-left: 3px solid var(--accent);
-    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius);
     padding: 3rem 2.75rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 .detail-section h2 {
-    font-size: 0.95rem;
+    font-size: 1.6rem;
     font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 0.8rem;
-    text-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+    color: var(--text);
+    margin-bottom: 1rem;
 }
 .detail-section p {
+    background-color: #00000036;
+    padding: 25px;
+    border: solid;
+    border-color: #667786a7;
+    border-radius: 20px;
+    font-size: 1rem;
     color: var(--muted);
-    font-size: 0.93rem;
     line-height: 1.85;
-    margin-bottom: 0.75rem;
+    margin-bottom: 1rem;
 }
 .detail-section p:last-child { margin-bottom: 0; }
 
@@ -530,13 +496,11 @@ code {
 }
 .tag-chip {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    background: linear-gradient(180deg, rgba(56,189,248,0.13) 0%, rgba(56,189,248,0.07) 100%);
-    color: var(--accent);
-    border: 1px solid rgba(56,189,248,0.22);
+    font-size: 0.85rem;
+    color: var(--muted);
     padding: 0.2rem 0.7rem;
     border-radius: 12px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.06);
 }
 
 /* ── CONTACT FORM ── */

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Imageboard — Milosz Slizewski</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <canvas id="starfield"></canvas>
+    <nav>
+        <span class="logo">Milosz Slizewski</span>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/delivery-app">Delivery App</a></li>
+            <li><a href="/song-game">Song Game</a></li>
+            <li><a href="/imageboard" class="active">Imageboard</a></li>
+            <li><a href="/here-to-slay">Here to Slay</a></li>
+            <li><a href="/this-site">This Site</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="page">
+        <header class="page-header">
+            <a href="/" class="back">← Back</a>
+            <h1>Imageboard</h1>
+            <p class="subtitle">A microservices platform across four repositories — Kubernetes, Terraform, S3, SQS</p>
+            <div class="page-links">
+                <a href="https://github.com/nyxeon-vee/imageboard-platform">Platform</a>
+                <a href="https://github.com/nyxeon-vee/imageboard-backend">Backend</a>
+                <a href="https://github.com/nyxeon-vee/imageboard-frontend">Frontend</a>
+                <a href="https://github.com/nyxeon-vee/imageboard-sql-worker">SQL Worker</a>
+            </div>
+        </header>
+
+        <section class="detail-section">
+            <h2>Why I built it</h2>
+            <p>
+                I wanted to go beyond single-service Flask apps and learn how real cloud-native
+                systems are structured. That meant infrastructure as code, container orchestration,
+                event-driven architecture, and a proper separation between services — things you
+                can't learn from a tutorial project. Building something with four moving parts
+                that all had to work together forced me to understand each layer.
+            </p>
+        </section>
+
+        <section class="detail-section">
+            <h2>Architecture</h2>
+            <p>
+                The project is split across four repositories, each owning its own vertical:
+                application code, container spec, Kubernetes manifests, and Terraform resource
+                definitions. A platform repository sits above them all, providing shared
+                Terraform modules for S3, SQS, and RDS, plus a reusable GitHub Actions
+                CI/CD pipeline that the product repos invoke directly.
+            </p>
+            <p>
+                The backend API is stateless by design — identity rides in a signed cookie,
+                durable data lives in PostgreSQL, images in S3, and slow work (image uploads)
+                goes on an SQS queue so the API returns immediately. A separate SQL worker
+                service consumes that queue and writes to the database. Reads never go on the
+                queue — only writes that can tolerate a short delay.
+            </p>
+            <p>
+                Locally, the whole system runs with kind (Kubernetes in Docker) and LocalStack
+                emulating S3, SQS, and RDS — no AWS account needed. <code>make up</code>
+                brings the entire cluster up; <code>make down</code> tears it down.
+                Moving to AWS requires initialising the Terraform infrastructure (~15 minutes).
+            </p>
+            <div class="tech-list">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">Flask</span>
+                <span class="tag-chip">PostgreSQL</span>
+                <span class="tag-chip">S3</span>
+                <span class="tag-chip">SQS</span>
+                <span class="tag-chip">Kubernetes (EKS)</span>
+                <span class="tag-chip">Terraform</span>
+                <span class="tag-chip">LocalStack</span>
+                <span class="tag-chip">Docker</span>
+                <span class="tag-chip">GitHub Actions</span>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2>What I learned</h2>
+            <p>
+                Writing Terraform modules that work against both LocalStack and real AWS
+                taught me how infrastructure abstraction actually works. The same module
+                creates an S3 bucket locally or in us-east-1 depending on the environment
+                variable — that separation made it possible to develop and test everything
+                for free before touching real cloud resources.
+            </p>
+            <p>
+                The platform governance model was the most interesting design decision:
+                product teams request infrastructure by calling the shared Terraform modules,
+                but they never modify the modules themselves. The goal is that a backend team
+                can ship a feature needing a new queue with no one from the platform team in
+                the critical path. Setting up that boundary made me think about platform
+                engineering as a product in itself.
+            </p>
+            <p>
+                Event-driven architecture with SQS also changed how I think about latency.
+                The upload endpoint returns instantly and the SQL worker handles the slow part
+                asynchronously. That pattern — put slow work on a queue, keep reads synchronous
+                — is something I now think about when designing any API.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <a href="https://github.com/nyxeon-vee">github.com/nyxeon-vee</a>
+        &nbsp;·&nbsp;
+        <a href="/contact">Contact</a>
+    </footer>
+    <script src="{{ url_for('static', filename='js/starfield.js') }}"></script>
+</body>
+</html>
