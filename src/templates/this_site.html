@@ -68,19 +68,19 @@
         <section class="detail-section">
             <h2>The pipeline, stage by stage</h2>
             <p>
-                <strong>Lint and test</strong> — every push and PR runs <code>ruff</code> for
+                <strong>Lint and test</strong>: every push and PR runs <code>ruff</code> for
                 linting and <code>pytest</code> for the test suite. Nothing moves forward until
                 this passes.
             </p>
             <p>
-                <strong>Build and push</strong> — the image is built with Docker Buildx and pushed
+                <strong>Build and push</strong>: the image is built with Docker Buildx and pushed
                 to GitHub Container Registry, tagged both <code>:latest</code> and with the commit
                 SHA. Pull requests only verify that the Dockerfile still builds — the push to
                 GHCR only happens on a real push to <code>master</code>, so a PR can never publish
                 an image.
             </p>
             <p>
-                <strong>Deploy</strong> — on a successful push to <code>master</code>, GitHub
+                <strong>Deploy</strong>: on a successful push to <code>master</code>, GitHub
                 Actions SSHes into the VPS to trigger the deploy.
             </p>
         </section>
@@ -90,7 +90,7 @@
             <p>
                 The most useful lesson wasn't Docker syntax, it was thinking about blast radius.
                 The deploy step sends a command over SSH, but the server doesn't actually run
-                whatever text is sent — the deploy key's entry in <code>authorized_keys</code>
+                whatever text is sent, the deploy key's entry in <code>authorized_keys</code>
                 has a forced <code>command=</code> restriction, so that key can only ever run one
                 fixed deploy script, no matter what the workflow sends. If the key ever leaked,
                 it still couldn't be used to run arbitrary commands on the server.

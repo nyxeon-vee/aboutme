@@ -39,7 +39,7 @@
             <p>
                 I wanted to go beyond single-service Flask apps and learn how real cloud-native
                 systems are structured. That meant infrastructure as code, container orchestration,
-                event-driven architecture, and a proper separation between services — things you
+                event-driven architecture, and a proper separation between services, things you
                 can't learn from a tutorial project. Building something with four moving parts
                 that all had to work together forced me to understand each layer.
             </p>
@@ -55,15 +55,15 @@
                 CI/CD pipeline that the product repos invoke directly.
             </p>
             <p>
-                The backend API is stateless by design — identity rides in a signed cookie,
+                The backend API is stateless by design, identity rides in a signed cookie,
                 durable data lives in PostgreSQL, images in S3, and slow work (image uploads)
                 goes on an SQS queue so the API returns immediately. A separate SQL worker
                 service consumes that queue and writes to the database. Reads never go on the
-                queue — only writes that can tolerate a short delay.
+                queue but only writes that can tolerate a short delay.
             </p>
             <p>
                 Locally, the whole system runs with kind (Kubernetes in Docker) and LocalStack
-                emulating S3, SQS, and RDS — no AWS account needed. <code>make up</code>
+                emulating S3, SQS, and RDS; no AWS account needed. <code>make up</code>
                 brings the entire cluster up; <code>make down</code> tears it down.
                 Moving to AWS requires initialising the Terraform infrastructure (~15 minutes).
             </p>
@@ -87,7 +87,7 @@
                 Writing Terraform modules that work against both LocalStack and real AWS
                 taught me how infrastructure abstraction actually works. The same module
                 creates an S3 bucket locally or in us-east-1 depending on the environment
-                variable — that separation made it possible to develop and test everything
+                variable. That separation made it possible to develop and test everything
                 for free before touching real cloud resources.
             </p>
             <p>
@@ -101,8 +101,8 @@
             <p>
                 Event-driven architecture with SQS also changed how I think about latency.
                 The upload endpoint returns instantly and the SQL worker handles the slow part
-                asynchronously. That pattern — put slow work on a queue, keep reads synchronous
-                — is something I now think about when designing any API.
+                asynchronously. That pattern; put slow work on a queue, keep reads synchronous
+                is something I now think about when designing any API.
             </p>
         </section>
     </main>

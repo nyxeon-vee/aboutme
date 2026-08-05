@@ -35,7 +35,7 @@
             <h2>Why I built it</h2>
             <p>
                 I play Here to Slay with friends and wanted to be able to play online. The
-                real goal was to learn WebSockets — specifically how to build something where
+                real goal was to learn WebSockets, specifically how to build something where
                 multiple clients stay in sync with each other in real time without polling.
                 A card game with turns, phases, and hidden information seemed like a good
                 challenge for that.
@@ -46,8 +46,8 @@
             <h2>What I built</h2>
             <p>
                 Players join lobbies, start games, and play through the full Here to Slay
-                ruleset in a browser. The backend handles all game state — which phase the
-                game is in, whose turn it is, what cards are in each player's hand — and
+                ruleset in a browser. The backend handles all game state; which phase the
+                game is in, whose turn it is, what cards are in each player's hand and
                 pushes updates to all clients via WebSocket events.
             </p>
             <p>
@@ -77,7 +77,7 @@
             <h2>What I learned</h2>
             <p>
                 WebSockets changed how I think about client-server communication. HTTP is
-                request-response — the client always asks, the server always answers. With
+                request-response the client always asks, the server always answers. With
                 SocketIO, the server can push to clients at any time, which means game events
                 (another player attacked, a card was played) arrive instantly without the
                 client polling for them.
@@ -85,7 +85,7 @@
             <p>
                 Managing shared mutable state across multiple connected clients was the
                 hardest part. Any action by one player has to be validated server-side,
-                applied to the game object, and then broadcast correctly — some state goes
+                applied to the game object, and then broadcast correctly some state goes
                 to everyone (the board), some only to specific players (their hand). Getting
                 that routing right took the most iteration.
             </p>

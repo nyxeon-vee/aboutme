@@ -39,7 +39,7 @@
                 running into the same problems: routes were planned without accounting for traffic
                 or how long certain addresses actually took, managers had no visibility into whether
                 drivers were falling behind, and systems would consistently underestimate delivery
-                times — leaving customers waiting and drivers stressed.
+                times leaving customers waiting and drivers stressed.
             </p>
             <p>
                 I wanted to build something that actually solved those problems, designed by
@@ -85,7 +85,7 @@
             <p>
                 The app runs on my own VPS behind nginx, served by Gunicorn with four workers,
                 managed as a systemd service so it starts on boot and restarts automatically on
-                failure. HTTPS is handled by Let's Encrypt — required because mobile browsers
+                failure. HTTPS is handled by Let's Encrypt required because mobile browsers
                 block GPS access on plain HTTP.
             </p>
             <p>
@@ -99,15 +99,15 @@
         <section class="detail-section">
             <h2>Challenges</h2>
             <p>
-                The scatter graph — showing predicted vs actual arrival times updating live as
-                drivers complete stops — was the hardest frontend piece. I had to learn enough
+                The scatter graph showing predicted vs actual arrival times updating live as
+                drivers complete stops was the hardest frontend piece. I had to learn enough
                 JavaScript to build it from scratch without a charting library.
             </p>
             <p>
                 Time zones were a persistent problem. The VPS is in Switzerland (CET/CEST) and
                 the drivers are in the UK (GMT/BST). I store everything in UTC and hardcode
                 Europe/London as the display timezone, which works but means the app only runs
-                correctly in the UK. That's the clearest thing I'd redesign now — proper
+                correctly in the UK. That's the clearest thing I'd redesign now proper
                 per-store timezone configuration rather than a hardcoded constant.
             </p>
         </section>
