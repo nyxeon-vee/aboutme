@@ -7,25 +7,12 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <canvas id="starfield"></canvas>
-    <nav>
-        <span class="logo">Milosz Slizewski</span>
-        <ul>
-            <li><a href="/" class="active">Home</a></li>
-            <li><a href="/delivery-app">Delivery App</a></li>
-            <li><a href="/song-game">Song Game</a></li>
-            <li><a href="/imageboard">Imageboard</a></li>
-            <li><a href="/here-to-slay">Here to Slay</a></li>
-            <li><a href="/this-site">This Site</a></li>
-            <li><a href="/contact">Contact</a></li>
-        </ul>
-    </nav>
 
     <main class="page">
         <section class="hero">
-            <div class="tag">Junior Cloud / DevOps Engineer</div>
+            <div class="tag">Junior IT Support / Help Desk / DevOps Engineer</div>
             <h1><span class="prompt-sep">$</span> <span class="typed-name">Milosz Slizewski</span></h1>
-            <p>Self-taught developer with a background in delivery driving. I built the tools I wished existed on the job and kept going from there. Comfortable with Linux servers, Flask, Docker, PostgreSQL, and running things in production on my own VPS. Familiar with AWS, Terraform, and Kubernetes, and built a small microservices app using LocalStack to learn cloud-native patterns hands-on.
+            <p>Self-taught developer with a background in delivery driving and Help Desk. I built the tools I wished existed on the job and kept going from there. Comfortable with Linux and Windows servers and devices, Flask, Docker, PostgreSQL, and running things in production on my own VPS. Familiar with AWS, Terraform, and Kubernetes, and built a small microservices app using LocalStack to learn cloud-native patterns hands-on.
             </p>
             <div class="cta">
                 <a class="btn filled" href="https://github.com/nyxeon-vee">GitHub</a>
@@ -38,7 +25,7 @@
             <h1>$ cd myProjects</h1>
             <div class="card">
                 <div class="card-text">
-                    <h3>$ cat routerunner.txt <button class="run-btn" type="button" aria-label="Execute">Execute</button></h3>
+                    <div class="card-header">$ cat routerunner.txt</div>
                     <div class="card-body">
                         <p>
 Delivery route management for supermarket drivers and managers.
@@ -57,15 +44,14 @@ Delivery route management for supermarket drivers and managers.
 </pre></div>
                     </div>
                     <div class="card-links">
-                        <a href="/delivery-app">Details</a>
-                        <a href="https://github.com/nyxeon-vee/delivery-app">GitHub</a>
-                        <a href="https://app.nyxeon.online/">Live app</a>
+                        <a href="https://github.com/nyxeon-vee/delivery-app">>github</a>
+                        <a href="https://app.nyxeon.online/">>live_app</a>
                     </div>
                 </div>
             </div>
             <div class="card">
                 <div class="card-text">
-                    <h3>$ cat song-game.txt <button class="run-btn" type="button" aria-label="Execute">Execute</button></h3>
+                    <div class="card-header">$ cat song-game.txt</div>
                     <div class="card-body">
                         <p>
 A Songless-style music guessing game for any Spotify playlist.
@@ -84,15 +70,14 @@ A Songless-style music guessing game for any Spotify playlist.
 </pre></div>
                     </div>
                     <div class="card-links">
-                        <a href="/song-game">Details</a>
-                        <a href="https://github.com/nyxeon-vee/songless-personal">GitHub</a>
-                        <a href="https://song.nyxeon.online/">Live app</a>
+                        <a href="https://github.com/nyxeon-vee/songless-personal">>github</a>
+                        <a href="https://song.nyxeon.online/">>live_app</a>
                     </div>
                 </div>
             </div>
             <div class="card">
                 <div class="card-text">
-                    <h3>$ cat self.txt <button class="run-btn" type="button" aria-label="Execute">Execute</button></h3>
+                    <div class="card-header">$ cat self.txt</div>
                     <div class="card-body">
                         <p>This website. Containerized with Docker and shipped through a three-stage
                             GitHub Actions pipeline: lint and test, build and push, then deploy.
@@ -107,14 +92,13 @@ A Songless-style music guessing game for any Spotify playlist.
 </pre></div>
                     </div>
                     <div class="card-links">
-                        <a href="/this-site">Details</a>
-                        <a href="https://github.com/nyxeon-vee/aboutme">GitHub</a>
+                        <a href="https://github.com/nyxeon-vee/aboutme">>github</a>
                     </div>
                 </div>
             </div>
             <div class="card">
                 <div class="card-text">
-                    <h3>$ cat imageboard.txt <button class="run-btn" type="button" aria-label="Execute">Execute</button></h3>
+                    <div class="card-header">$ cat imageboard.txt</div>
                     <div class="card-body">
                         <p>
                             A four-service microservices platform: stateless API backend, frontend,
@@ -140,16 +124,15 @@ A Songless-style music guessing game for any Spotify playlist.
 </pre></div>
                     </div>
                     <div class="card-links">
-                        <a href="/imageboard">Details</a>
-                        <a href="https://github.com/nyxeon-vee/imageboard-platform">Platform</a>
-                        <a href="https://github.com/nyxeon-vee/imageboard-backend">Backend</a>
-                        <a href="https://github.com/nyxeon-vee/imageboard-frontend">Frontend</a>
+                        <a href="https://github.com/nyxeon-vee/imageboard->platform">>platform</a>
+                        <a href="https://github.com/nyxeon-vee/imageboard->backend">>backend</a>
+                        <a href="https://github.com/nyxeon-vee/imageboard->frontend">>frontend</a>
                     </div>
                 </div>
             </div>
             <div class="card">
                 <div class="card-text">
-                    <h3>$ cat here-to-slay.txt <button class="run-btn" type="button" aria-label="Execute">Execute</button></h3>
+                    <div class="card-header">$ cat here-to-slay.txt</div>
                     <div class="card-body">
                         <p>
                             A Flask web recreation of the Here to Slay board game by Unstable Games.
@@ -175,8 +158,7 @@ A Songless-style music guessing game for any Spotify playlist.
 </pre></div>
                     </div>
                     <div class="card-links">
-                        <a href="/here-to-slay">Details</a>
-                        <a href="https://github.com/nyxeon-vee/here-to-slay-flask">GitHub</a>
+                        <a href="https://github.com/nyxeon-vee/here-to-slay-flask">>github</a>
                     </div>
                 </div>
             </div>
@@ -188,6 +170,5 @@ A Songless-style music guessing game for any Spotify playlist.
         &nbsp;·&nbsp;
         <a href="/contact">Contact</a>
     </footer>
-    <script src="{{ url_for('static', filename='js/starfield.js') }}"></script>
 </body>
 </html>

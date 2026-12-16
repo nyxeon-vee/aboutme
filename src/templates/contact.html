@@ -7,27 +7,12 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <canvas id="starfield"></canvas>
-    <nav>
-        <span class="logo">Milosz Slizewski</span>
-        <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/delivery-app">Delivery App</a></li>
-            <li><a href="/song-game">Song Game</a></li>
-            <li><a href="/imageboard">Imageboard</a></li>
-            <li><a href="/here-to-slay">Here to Slay</a></li>
-            <li><a href="/this-site">This Site</a></li>
-            <li><a href="/contact" class="active">Contact</a></li>
-        </ul>
-    </nav>
-
     <main class="page">
         <div class="page-header">
             <a href="/" class="back">← Back</a>
             <h1>Contact</h1>
             <p class="subtitle">Got a question or want to work together? Drop me a message.</p>
         </div>
-
         <div class="card">
             <div class="card-text">
                 {% if sent %}
